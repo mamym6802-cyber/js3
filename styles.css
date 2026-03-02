@@ -1,0 +1,304 @@
+/* --- IMPORTATION DES POLICES --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+/* --- VARIABLES GLOBALES --- */
+:root {
+    --primary-color: #e67e22; /* Couleur de ton logo */
+    --primary-light: #ff9d4d;
+    --dark-color: #0f172a;
+    --text-color: #334155;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+    --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo, .title, .topic {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-color);
+}
+
+/* --- BARRE DE NAVIGATION (GLASSMORPHISM) --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary-color);
+    font-weight: 400;
+}
+
+.links {
+    display: flex;
+    gap: 35px;
+}
+
+.links a {
+    color: var(--dark-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.links a:hover {
+    color: var(--primary-color);
+}
+
+.hamburg {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark-color);
+}
+
+/* --- MENU MOBILE --- */
+.dropdown {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 2000;
+}
+
+.dropdown.active {
+    top: 0;
+}
+
+.dropdown .links {
+    flex-direction: column;
+    gap: 25px;
+    font-size: 1.8rem;
+}
+
+.cancel {
+    position: absolute;
+    top: 30px;
+    right: 8%;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+/* --- SECTIONS --- */
+section {
+    padding: 120px 8% 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 70px;
+    position: relative;
+}
+
+.title span {
+    position: relative;
+    display: inline-block;
+}
+
+.title span::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 4px;
+    background: var(--primary-color);
+    bottom: -10px;
+    left: 25%;
+    border-radius: 10px;
+}
+
+/* --- ACCUEIL (HERO) --- */
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    min-height: 80vh;
+}
+
+.content h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.content h1 span {
+    color: var(--primary-color);
+}
+
+.typewrite {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.typewriter-text {
+    color: var(--primary-color);
+    border-right: 3px solid var(--primary-color);
+    padding-right: 5px;
+}
+
+.image img {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    box-shadow: var(--shadow-md);
+    animation: morphing 8s infinite alternate;
+}
+
+@keyframes morphing {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    100% { border-radius: 50% 50% 30% 70% / 50% 30% 70% 50%; }
+}
+
+/* --- BOUTONS --- */
+.btn button, .contact-btn, .button button {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: white;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(230, 126, 34, 0.2);
+    transition: var(--transition);
+}
+
+.btn button:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(230, 126, 34, 0.4);
+}
+
+/* --- CARTES (SKILLS & SERVICES) --- */
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.box {
+    background: var(--white);
+    padding: 45px 35px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    text-align: center;
+}
+
+.box:hover {
+    transform: translateY(-15px);
+    background: var(--bg-light);
+}
+
+.box i {
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+.box .topic {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* --- FORMULAIRE --- */
+.contact-form {
+    background: var(--bg-light);
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: var(--white);
+    outline: none;
+    transition: var(--transition);
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.1);
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 50px;
+    background: var(--dark-color);
+    color: var(--white);
+    text-align: center;
+}
+
+footer a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .content h1 { font-size: 3rem; }
+    .main-container { flex-direction: column-reverse; text-align: center; }
+}
+
+@media (max-width: 768px) {
+    .links { display: none; }
+    .hamburg { display: block; }
+    section { padding: 80px 5%; }
+    .content h1 { font-size: 2.5rem; }
+}
